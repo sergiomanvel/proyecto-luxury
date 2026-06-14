@@ -53,16 +53,25 @@ function Hotspot({
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-label={`${label}: ${note}`}
-          className="flex h-5 w-5 items-center justify-center rounded-full border border-[#c7a867]/70 bg-black/30 backdrop-blur-sm transition-transform duration-300 hover:scale-110"
+          className={`flex h-6 w-6 items-center justify-center rounded-full border bg-black/30 backdrop-blur-sm transition-all duration-300 hover:scale-110 ${
+            open
+              ? "border-[#ddccab] ring-2 ring-[#c7a867]/30"
+              : "border-[#c7a867]/70"
+          }`}
         >
           <span className="h-1.5 w-1.5 rounded-full bg-[#ddccab]" />
         </button>
         {open && (
-          <div className="absolute left-1/2 top-7 w-52 -translate-x-1/2 rounded-lg border border-[#c7a867]/25 bg-[#0f0e0c]/95 p-3 text-left shadow-xl backdrop-blur-md">
-            <p className="font-[var(--font-fraunces)] text-sm text-[#ddccab]">
+          <div className="absolute left-1/2 top-8 w-56 -translate-x-1/2 rounded-lg border border-[#c7a867]/25 bg-[#0f0e0c]/95 p-4 text-left shadow-[0_20px_50px_-20px_rgba(0,0,0,0.9)] backdrop-blur-md">
+            <p className="text-[0.62rem] uppercase tracking-[0.28em] text-[#9a9182]">
+              Detalle
+            </p>
+            <p className="mt-1.5 font-[var(--font-fraunces)] text-sm text-[#ddccab]">
               {label}
             </p>
-            <p className="mt-1 text-xs leading-relaxed text-[#8a8278]">{note}</p>
+            <p className="mt-1.5 text-xs leading-relaxed text-[#9a9182]">
+              {note}
+            </p>
           </div>
         )}
       </div>

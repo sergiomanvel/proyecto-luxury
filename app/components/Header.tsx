@@ -30,7 +30,7 @@ export default function Header() {
           : "border-b border-transparent bg-transparent"
       }`}
     >
-      <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-6">
+      <div className="shell flex h-20 items-center justify-between">
         <a
           href="#top"
           className="font-display text-lg tracking-tight text-ivory"
@@ -95,7 +95,7 @@ export default function Header() {
       >
         <nav
           aria-label="Principal móvil"
-          className="flex flex-col gap-1 px-6 py-6"
+          className="shell flex flex-col gap-1 py-6"
         >
           {nav.map((item) => (
             <a

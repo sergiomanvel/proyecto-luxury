@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 /*
-  Materia & Luz — sistema de diseño luxury
-  Fondo profundo, marfil cálido, acentos dorado/champagne muy contenidos.
+  Materia & Luz — sistema de diseño luxury (editorial, arquitectónico)
+  Fondo profundo cálido, marfil, acentos champagne/bronce muy contenidos.
 */
 
 @theme inline {
@@ -14,15 +14,16 @@
   /* Tipografía / texto */
   --color-ivory: #ece7dc;
   --color-bone: #c7c0b2;
-  --color-muted: #8a8278;
+  --color-muted: #9a9182;
 
   /* Acentos */
   --color-gold: #c7a867;
   --color-champagne: #ddccab;
   --color-bronze: #7c6240;
 
-  /* Líneas y bordes dorados muy tenues */
-  --color-line: rgba(199, 168, 103, 0.16);
+  /* Líneas y bordes */
+  --color-line: rgba(199, 168, 103, 0.18);
+  --color-line-strong: rgba(199, 168, 103, 0.34);
   --color-line-soft: rgba(236, 231, 220, 0.08);
 
   /* Fuentes (inyectadas por next/font en el <html>) */
@@ -34,7 +35,7 @@
   color-scheme: dark;
   scroll-behavior: smooth;
   /* Compensa el header fijo al saltar a un ancla */
-  scroll-padding-top: 6rem;
+  scroll-padding-top: 5.5rem;
 }
 
 body {
@@ -43,11 +44,57 @@ body {
   font-family: var(--font-sans), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  /* Cinturón de seguridad contra scroll horizontal accidental */
+  overflow-x: hidden;
+}
+
+/* Contenedor editorial centrado, con gutters seguros y consistentes.
+   max-width 1200px · padding lateral 20px (mobile) → 48px (desktop) */
+.shell {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 75rem;
+  padding-inline: clamp(1.25rem, 5vw, 3rem);
+}
+
+/* Medida de lectura cómoda para textos largos (~672px) */
+.measure {
+  max-width: 42rem;
 }
 
 /* Titulares editoriales */
 .font-display {
   font-feature-settings: "liga" 1, "calt" 1;
+}
+.display {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 300;
+  letter-spacing: -0.015em;
+  line-height: 1.06;
+}
+
+/* Escala tipográfica fluida */
+.t-hero {
+  font-size: clamp(2.5rem, 6.4vw, 5rem);
+}
+.t-h2 {
+  font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+}
+
+/* Etiqueta editorial (eyebrow) */
+.eyebrow {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: var(--color-muted);
+}
+
+/* Numeral de sección, discreto */
+.numeral {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-gold);
 }
 
 /* Selección de texto cálida */

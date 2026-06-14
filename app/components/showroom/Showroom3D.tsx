@@ -71,94 +71,110 @@ export default function Showroom3D() {
 
   return (
     <div>
-      <div
-        ref={containerRef}
-        role="region"
-        aria-label="Showroom 3D interactivo"
-        aria-describedby="showroom-desc"
-        className="relative h-[58vh] min-h-[420px] w-full overflow-hidden rounded-2xl border border-line bg-[#0b0a09]"
-      >
-        <p id="showroom-desc" className="sr-only">
-          {showroom.a11y}
-        </p>
+      {/* Exposición enmarcada con cartela */}
+      <div className="rounded-2xl border border-line bg-base/40 p-2 shadow-[0_30px_80px_-40px_rgba(0,0,0,0.8)] sm:p-2.5">
+        {/* Cartela superior */}
+        <div className="flex items-center justify-between px-3 pb-2 pt-1.5">
+          <span className="eyebrow">Showroom · Atmósferas</span>
+          <span className="font-display text-sm text-champagne">
+            {preset.label}
+          </span>
+        </div>
 
-        {webgl === false ? (
-          <ShowroomPoster
-            title={showroom.errorTitle}
-            subtitle={showroom.errorSubtitle}
-          />
-        ) : sceneReady ? (
-          <ShowroomErrorBoundary
-            fallback={
-              <ShowroomPoster
-                title={showroom.errorTitle}
-                subtitle={showroom.errorSubtitle}
-              />
-            }
-          >
-            <Stage preset={preset} resetSignal={resetSignal} mobile={mobile} />
-          </ShowroomErrorBoundary>
-        ) : (
-          <ShowroomPoster
-            title={showroom.loadTitle}
-            subtitle={showroom.loadSubtitle}
-            spinner
-          />
-        )}
+        {/* Región del lienzo */}
+        <div
+          ref={containerRef}
+          role="region"
+          aria-label="Showroom 3D interactivo"
+          aria-describedby="showroom-desc"
+          className="relative h-[clamp(440px,68vh,720px)] w-full overflow-hidden rounded-xl border border-line-soft bg-[#0b0a09]"
+        >
+          <p id="showroom-desc" className="sr-only">
+            {showroom.a11y}
+          </p>
 
-        {/* Controles superpuestos (solo si la vista 3D es viable) */}
-        {webgl !== false && (
-          <>
-            {/* Reencuadrar cámara */}
-            <button
-              type="button"
-              onClick={() => setResetSignal((n) => n + 1)}
-              className="absolute right-4 top-4 z-10 rounded-full border border-line bg-base/50 px-4 py-2 text-xs tracking-wide text-bone backdrop-blur-md transition-colors hover:border-gold/50 hover:text-champagne"
+          {webgl === false ? (
+            <ShowroomPoster
+              title={showroom.errorTitle}
+              subtitle={showroom.errorSubtitle}
+            />
+          ) : sceneReady ? (
+            <ShowroomErrorBoundary
+              fallback={
+                <ShowroomPoster
+                  title={showroom.errorTitle}
+                  subtitle={showroom.errorSubtitle}
+                />
+              }
             >
-              Reencuadrar
-            </button>
+              <Stage preset={preset} resetSignal={resetSignal} mobile={mobile} />
+            </ShowroomErrorBoundary>
+          ) : (
+            <ShowroomPoster
+              title={showroom.loadTitle}
+              subtitle={showroom.loadSubtitle}
+              spinner
+            />
+          )}
 
-            {/* Panel de presets de iluminación */}
-            <div
-              role="group"
-              aria-label="Atmósferas de iluminación"
-              className="absolute bottom-4 left-4 z-10 flex flex-col gap-2 rounded-xl border border-line bg-base/55 p-2 backdrop-blur-md"
-            >
-              {PRESETS.map((p, i) => {
-                const active = i === presetIndex;
-                return (
-                  <button
-                    key={p.id}
-                    type="button"
-                    onClick={() => setPresetIndex(i)}
-                    aria-pressed={active}
-                    className={`flex min-w-[10rem] flex-col rounded-lg px-3 py-2 text-left transition-colors ${
-                      active
-                        ? "bg-champagne/15 text-champagne"
-                        : "text-bone hover:bg-white/5"
-                    }`}
-                  >
-                    <span className="flex items-center gap-2 text-sm">
-                      <span
-                        aria-hidden
-                        className={`h-1.5 w-1.5 rounded-full ${
-                          active ? "bg-champagne" : "bg-muted"
-                        }`}
-                      />
-                      {p.label}
-                    </span>
-                    <span className="mt-0.5 pl-3.5 text-xs leading-snug text-muted">
-                      {p.description}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </>
-        )}
+          {/* Controles superpuestos (solo si la vista 3D es viable) */}
+          {webgl !== false && (
+            <>
+              {/* Reencuadrar cámara */}
+              <button
+                type="button"
+                onClick={() => setResetSignal((n) => n + 1)}
+                className="absolute right-3 top-3 z-10 rounded-full border border-line bg-base/55 px-4 py-2 text-xs tracking-wide text-bone backdrop-blur-md transition-colors hover:border-gold/50 hover:text-champagne sm:right-4 sm:top-4"
+              >
+                Reencuadrar
+              </button>
+
+              {/* Panel de presets: barra inferior en móvil, panel vertical en escritorio */}
+              <div
+                role="group"
+                aria-label="Atmósferas de iluminación"
+                className="absolute inset-x-3 bottom-3 z-10 flex gap-1.5 rounded-xl border border-line bg-base/60 p-1.5 backdrop-blur-md sm:inset-x-auto sm:bottom-4 sm:left-4 sm:flex-col sm:gap-2 sm:p-2"
+              >
+                {PRESETS.map((p, i) => {
+                  const active = i === presetIndex;
+                  return (
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() => setPresetIndex(i)}
+                      aria-pressed={active}
+                      className={`flex min-h-[44px] flex-1 flex-col justify-center rounded-lg px-3 py-2 text-left transition-colors sm:min-w-[11rem] sm:flex-none ${
+                        active
+                          ? "bg-champagne/15 text-champagne"
+                          : "text-bone hover:bg-white/5"
+                      }`}
+                    >
+                      <span className="flex items-center gap-2 text-sm">
+                        <span
+                          aria-hidden
+                          className={`h-1.5 w-1.5 rounded-full ${
+                            active ? "bg-champagne" : "bg-muted"
+                          }`}
+                        />
+                        {p.label}
+                      </span>
+                      <span className="mt-0.5 hidden pl-3.5 text-xs leading-snug text-muted sm:block">
+                        {p.description}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </>
+          )}
+        </div>
       </div>
 
-      <p className="mt-4 text-xs text-muted">{showroom.notes}</p>
+      {/* Pie / instrucciones de interacción */}
+      <div className="mt-4 flex items-center gap-3">
+        <span aria-hidden className="h-px w-6 bg-line-strong" />
+        <p className="text-xs text-muted">{showroom.notes}</p>
+      </div>
     </div>
   );
 }

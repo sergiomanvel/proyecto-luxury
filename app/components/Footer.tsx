@@ -2,18 +2,22 @@ import { brand, nav, footer } from "@/app/lib/content";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-line-soft bg-panel/40">
-      <div className="mx-auto max-w-6xl px-6 py-16">
-        <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
-          <div className="max-w-sm">
+    <footer className="border-t border-line bg-panel/30">
+      <div className="shell py-16 lg:py-20">
+        <p className="display max-w-2xl text-balance text-2xl text-ivory sm:text-3xl">
+          {footer.tagline}
+        </p>
+
+        <div className="mt-14 grid grid-cols-1 gap-10 md:grid-cols-12 md:items-end">
+          <div className="md:col-span-6">
             <p className="font-display text-xl text-ivory">{brand.name}</p>
-            <p className="mt-3 text-sm leading-relaxed text-muted">
-              {footer.tagline}
+            <p className="mt-2 eyebrow">
+              Estudio de interiorismo e iluminación
             </p>
           </div>
 
-          <nav aria-label="Pie de página">
-            <ul className="grid grid-cols-2 gap-x-12 gap-y-3 sm:grid-cols-1">
+          <nav aria-label="Pie de página" className="md:col-span-6">
+            <ul className="flex flex-wrap gap-x-8 gap-y-3 md:justify-end">
               {nav.map((item) => (
                 <li key={item.href}>
                   <a

@@ -5,7 +5,7 @@ type CtaProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
 };
 
 const base =
-  "inline-flex items-center justify-center rounded-full px-6 py-3 text-sm tracking-wide transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-3";
+  "inline-flex min-h-[3rem] items-center justify-center rounded-full px-7 py-3.5 text-sm tracking-wide transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-3";
 
 const variants = {
   primary:
