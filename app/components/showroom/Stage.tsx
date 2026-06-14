@@ -16,11 +16,17 @@ type StageProps = {
  * frameloop="demand": solo renderiza al interactuar o cambiar de preset.
  */
 export default function Stage({ preset, resetSignal, mobile }: StageProps) {
+  // Cámara ligeramente elevada; en móvil se retranquea y abre algo el campo
+  // para que el espacio completo quepa sin deformación.
+  const camera = mobile
+    ? { position: [7.6, 4.0, 8.8] as [number, number, number], fov: 46 }
+    : { position: [6.2, 3.3, 7.2] as [number, number, number], fov: 40 };
+
   return (
     <Canvas
       frameloop="demand"
       dpr={[1, mobile ? 1.5 : 2]}
-      camera={{ position: [5, 2.2, 6.5], fov: 42 }}
+      camera={camera}
       gl={{ antialias: true, powerPreference: "high-performance" }}
       className="!absolute inset-0"
     >
