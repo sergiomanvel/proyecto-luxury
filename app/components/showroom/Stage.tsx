@@ -1,13 +1,14 @@
 "use client";
 
 import { Canvas } from "@react-three/fiber";
-import Scene from "./Scene";
+import Scene, { type SceneMode } from "./Scene";
 import type { LightPreset } from "./presets";
 
 type StageProps = {
   preset: LightPreset;
   resetSignal: number;
   mobile: boolean;
+  mode: SceneMode;
 };
 
 /**
@@ -15,7 +16,7 @@ type StageProps = {
  * Showroom3D, de modo que three.js nunca se ejecuta en el servidor.
  * frameloop="demand": solo renderiza al interactuar o cambiar de preset.
  */
-export default function Stage({ preset, resetSignal, mobile }: StageProps) {
+export default function Stage({ preset, resetSignal, mobile, mode }: StageProps) {
   // Cámara ligeramente elevada; en móvil se retranquea y abre algo el campo
   // para que el espacio completo quepa sin deformación.
   const camera = mobile
@@ -30,7 +31,12 @@ export default function Stage({ preset, resetSignal, mobile }: StageProps) {
       gl={{ antialias: true, powerPreference: "high-performance" }}
       className="!absolute inset-0"
     >
-      <Scene preset={preset} resetSignal={resetSignal} mobile={mobile} />
+      <Scene
+        preset={preset}
+        resetSignal={resetSignal}
+        mobile={mobile}
+        mode={mode}
+      />
     </Canvas>
   );
 }

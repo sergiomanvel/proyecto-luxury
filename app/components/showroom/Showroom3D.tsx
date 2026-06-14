@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { PRESETS } from "./presets";
+import type { SceneMode } from "./Scene";
 import { showroom } from "@/app/lib/content";
 import ShowroomPoster from "./ShowroomPoster";
 import ShowroomErrorBoundary from "./ShowroomErrorBoundary";
@@ -34,6 +35,7 @@ function hasWebGL(): boolean {
 export default function Showroom3D() {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [presetIndex, setPresetIndex] = useState(0);
+  const [mode, setMode] = useState<SceneMode>("concept");
   const [resetSignal, setResetSignal] = useState(0);
   const [mounted, setMounted] = useState(false);
   const [webgl, setWebgl] = useState<boolean | null>(null);
@@ -107,7 +109,12 @@ export default function Showroom3D() {
                 />
               }
             >
-              <Stage preset={preset} resetSignal={resetSignal} mobile={mobile} />
+              <Stage
+                preset={preset}
+                resetSignal={resetSignal}
+                mobile={mobile}
+                mode={mode}
+              />
             </ShowroomErrorBoundary>
           ) : (
             <ShowroomPoster
@@ -120,6 +127,37 @@ export default function Showroom3D() {
           {/* Controles superpuestos (solo si la vista 3D es viable) */}
           {webgl !== false && (
             <>
+              {/* Modo de escena: conceptual (por código) o modelo GLB */}
+              <div
+                role="group"
+                aria-label="Modo de escena"
+                className="absolute left-3 top-3 z-10 flex gap-1 rounded-full border border-line bg-base/55 p-1 backdrop-blur-md"
+              >
+                {(
+                  [
+                    ["concept", "Conceptual"],
+                    ["model", "Modelo 3D"],
+                  ] as [SceneMode, string][]
+                ).map(([value, label]) => {
+                  const active = mode === value;
+                  return (
+                    <button
+                      key={value}
+                      type="button"
+                      onClick={() => setMode(value)}
+                      aria-pressed={active}
+                      className={`rounded-full px-3.5 py-1.5 text-xs tracking-wide transition-colors ${
+                        active
+                          ? "bg-champagne/20 text-champagne"
+                          : "text-bone hover:text-champagne"
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  );
+                })}
+              </div>
+
               {/* Reencuadrar cámara */}
               <button
                 type="button"
