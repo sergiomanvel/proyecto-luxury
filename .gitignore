@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# AI coding skills / local agent config (do not deploy)
+.agents/
+.claude/
+skills-lock.json

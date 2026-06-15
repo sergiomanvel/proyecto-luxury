@@ -6,7 +6,6 @@ export default function Showroom() {
   return (
     <Section id="showroom">
       <SectionHeader
-        index="02"
         label={showroom.eyebrow}
         title={showroom.title}
         intro={showroom.intro}

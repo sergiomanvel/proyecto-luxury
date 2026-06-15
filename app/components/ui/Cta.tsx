@@ -5,11 +5,11 @@ type CtaProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
 };
 
 const base =
-  "inline-flex min-h-[3rem] items-center justify-center rounded-full px-7 py-3.5 text-sm tracking-wide transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-3";
+  "inline-flex min-h-[3rem] items-center justify-center rounded-full px-7 py-3.5 text-sm tracking-wide transition-[transform,background-color,border-color,color] duration-200 ease-out active:scale-[0.98]";
 
 const variants = {
   primary:
-    "bg-champagne text-base font-medium hover:bg-gold shadow-[0_1px_30px_-12px_rgba(199,168,103,0.6)]",
+    "bg-champagne text-base font-medium hover:bg-gold shadow-[0_1px_22px_-14px_rgba(199,168,103,0.45)]",
   outline:
     "border border-line text-ivory hover:border-gold/60 hover:text-champagne",
 } as const;

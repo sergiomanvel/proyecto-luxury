@@ -6,7 +6,6 @@ export default function Concepto() {
   return (
     <Section id="concepto">
       <SectionHeader
-        index="01"
         label={concepto.eyebrow}
         title={concepto.title}
         intro={concepto.lead}

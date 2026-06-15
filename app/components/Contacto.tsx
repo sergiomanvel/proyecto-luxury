@@ -22,7 +22,6 @@ export default function Contacto() {
   return (
     <Section id="contacto">
       <SectionHeader
-        index="05"
         label={contacto.eyebrow}
         title={contacto.title}
         intro={contacto.intro}
@@ -31,7 +30,7 @@ export default function Contacto() {
       <div className="mt-12">
         <form
           onSubmit={handleSubmit}
-          className="max-w-2xl rounded-2xl border border-line bg-elevated/40 p-6 backdrop-blur-sm sm:p-8"
+          className="max-w-2xl rounded-2xl border border-line bg-elevated/40 p-6 sm:p-8"
         >
           <div className="grid gap-5 sm:grid-cols-2">
             <div>
@@ -103,7 +102,7 @@ export default function Contacto() {
           <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center">
             <button
               type="submit"
-              className="inline-flex min-h-[3rem] w-full items-center justify-center rounded-full bg-champagne px-7 py-3.5 text-sm font-medium tracking-wide text-base transition-colors duration-300 hover:bg-gold focus-visible:outline-2 focus-visible:outline-offset-3 sm:w-auto"
+              className="inline-flex min-h-[3rem] w-full items-center justify-center rounded-full bg-champagne px-7 py-3.5 text-sm font-medium tracking-wide text-base transition-[transform,background-color] duration-200 ease-out hover:bg-gold active:scale-[0.98] sm:w-auto"
             >
               {contacto.submitLabel}
             </button>

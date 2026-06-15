@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { invalidate } from "@react-three/fiber";
 import {
   OrbitControls,
@@ -10,17 +10,11 @@ import {
   Html,
 } from "@react-three/drei";
 import { HOTSPOTS, type LightPreset, type Vec3 } from "./presets";
-import Model from "./Model";
-import { SHOWROOM_MODEL } from "./modelConfig";
-import ShowroomErrorBoundary from "./ShowroomErrorBoundary";
-
-export type SceneMode = "concept" | "model";
 
 type SceneProps = {
   preset: LightPreset;
   resetSignal: number;
   mobile: boolean;
-  mode: SceneMode;
 };
 
 /* Materiales reutilizables (sin texturas externas) */
@@ -222,7 +216,7 @@ function Hotspot({ label, note, position }: { label: string; note: string; posit
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-label={`${label}: ${note}`}
-          className={`flex h-6 w-6 items-center justify-center rounded-full border bg-black/30 backdrop-blur-sm transition-all duration-300 hover:scale-110 ${
+          className={`flex h-6 w-6 items-center justify-center rounded-full border bg-black/30 backdrop-blur-sm transition-[transform,border-color] duration-200 ease-out hover:scale-110 ${
             open ? "border-[#ddccab] ring-2 ring-[#c7a867]/30" : "border-[#c7a867]/70"
           }`}
         >
@@ -260,7 +254,7 @@ function ConceptFurniture({ preset }: { preset: LightPreset }) {
   );
 }
 
-export default function Scene({ preset, resetSignal, mobile, mode }: SceneProps) {
+export default function Scene({ preset, resetSignal, mobile }: SceneProps) {
   const controls = useRef<{ reset: () => void } | null>(null);
 
   useEffect(() => {
@@ -272,7 +266,7 @@ export default function Scene({ preset, resetSignal, mobile, mode }: SceneProps)
 
   useEffect(() => {
     invalidate();
-  }, [preset, mode]);
+  }, [preset]);
 
   return (
     <>
@@ -375,21 +369,8 @@ export default function Scene({ preset, resetSignal, mobile, mode }: SceneProps)
         <meshStandardMaterial color="#b3a892" roughness={0.98} />
       </mesh>
 
-      {/* --- Mobiliario: conceptual (por código) o modelo GLB propio --- */}
-      {mode === "model" ? (
-        <Suspense fallback={null}>
-          {/* Si el modelo falla (p. ej. no existe), se muestra el conceptual */}
-          <ShowroomErrorBoundary fallback={<ConceptFurniture preset={preset} />}>
-            <Model
-              url={SHOWROOM_MODEL.url}
-              position={SHOWROOM_MODEL.position}
-              scale={SHOWROOM_MODEL.scale}
-            />
-          </ShowroomErrorBoundary>
-        </Suspense>
-      ) : (
-        <ConceptFurniture preset={preset} />
-      )}
+      {/* --- Mobiliario conceptual (geometría por código) --- */}
+      <ConceptFurniture preset={preset} />
 
       {/* Sombra de contacto para anclar el mobiliario */}
       <ContactShadows

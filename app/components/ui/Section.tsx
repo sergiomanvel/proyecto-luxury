@@ -22,17 +22,15 @@ export function Section({
 }
 
 /**
- * Cabecera editorial: regla superior tenue + etiqueta/numeral discretos
- * + título. Todo en una sola columna, alineado al borde del contenedor
- * (mismo eje izquierdo que el cuerpo de la sección).
+ * Cabecera editorial: regla superior tenue + etiqueta discreta + título.
+ * Una sola columna, alineada al borde del contenedor (mismo eje izquierdo
+ * que el cuerpo de la sección).
  */
 export function SectionHeader({
-  index,
   label,
   title,
   intro,
 }: {
-  index: string;
   label: string;
   title: string;
   intro?: string;
@@ -40,12 +38,7 @@ export function SectionHeader({
   return (
     <Reveal>
       <header className="border-t border-line-soft pt-6">
-        <div className="flex items-center gap-3">
-          <span aria-hidden className="numeral text-[0.8rem]">
-            {index}
-          </span>
-          <span className="eyebrow">{label}</span>
-        </div>
+        <span className="eyebrow">{label}</span>
         <h2 className="display t-h2 mt-5 max-w-3xl text-balance text-ivory">
           {title}
         </h2>

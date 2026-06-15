@@ -5,7 +5,7 @@ import { proceso } from "@/app/lib/content";
 export default function Proceso() {
   return (
     <Section id="proceso">
-      <SectionHeader index="04" label={proceso.eyebrow} title={proceso.title} />
+      <SectionHeader label={proceso.eyebrow} title={proceso.title} />
 
       <ol className="mt-16 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
         {proceso.steps.map((step, i) => (

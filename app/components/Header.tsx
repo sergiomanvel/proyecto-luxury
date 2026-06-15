@@ -57,7 +57,7 @@ export default function Header() {
 
         <a
           href={cta.primary.href}
-          className="hidden rounded-full border border-line px-5 py-2.5 text-sm text-ivory transition-all hover:border-gold/60 hover:text-champagne md:inline-flex"
+          className="hidden rounded-full border border-line px-5 py-2.5 text-sm text-ivory transition-colors hover:border-gold/60 hover:text-champagne md:inline-flex"
         >
           {cta.primary.label}
         </a>
