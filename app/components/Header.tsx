@@ -57,7 +57,7 @@ export default function Header() {
 
         <a
           href={cta.primary.href}
-          className="hidden rounded-full border border-line px-5 py-2.5 text-sm text-ivory transition-colors hover:border-gold/60 hover:text-champagne md:inline-flex"
+          className="hidden rounded-full border border-line px-5 py-2.5 text-sm text-ivory transition-[transform,border-color,color] duration-200 ease-out hover:border-gold/60 hover:text-champagne active:scale-[0.97] md:inline-flex"
         >
           {cta.primary.label}
         </a>
@@ -110,7 +110,7 @@ export default function Header() {
           <a
             href={cta.primary.href}
             onClick={() => setOpen(false)}
-            className="mt-3 inline-flex items-center justify-center rounded-full bg-champagne px-5 py-3 text-sm font-medium text-base"
+            className="mt-3 inline-flex items-center justify-center rounded-full bg-champagne px-5 py-3 text-sm font-medium text-base transition-[transform,background-color] duration-200 ease-out hover:bg-gold active:scale-[0.98]"
           >
             {cta.primary.label}
           </a>

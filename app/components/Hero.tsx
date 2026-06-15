@@ -6,15 +6,15 @@ export default function Hero() {
   return (
     <section
       id="top"
-      className="relative flex min-h-[90svh] items-center overflow-hidden"
+      className="relative flex min-h-[92svh] items-center overflow-hidden"
     >
-      {/* Atmósfera contenida: un brillo cálido tenue + viñeta, sólo CSS */}
+      {/* Atmósfera de luz: brillo cálido alto-derecha + viñeta inferior (sólo CSS) */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(110% 80% at 75% 18%, rgba(199,168,103,0.08), transparent 55%)",
+            "radial-gradient(120% 80% at 78% 12%, rgba(199,168,103,0.10), transparent 52%)",
         }}
       />
       <div
@@ -22,68 +22,77 @@ export default function Hero() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(100% 100% at 50% 0%, transparent 60%, rgba(0,0,0,0.5))",
+            "radial-gradient(100% 100% at 50% 0%, transparent 58%, rgba(0,0,0,0.55))",
         }}
       />
+      {/* Línea de luz vertical: evoca el foseado del showroom sin imágenes */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute right-[14%] top-0 hidden h-full w-px bg-gradient-to-b from-transparent via-gold/25 to-transparent lg:block"
+      />
 
-      <div className="shell relative w-full pt-28 pb-24">
-        <Reveal>
-          <div className="mb-8 flex items-center gap-4">
-            <span aria-hidden className="h-px w-8 bg-line-strong" />
-            <p className="eyebrow">{hero.eyebrow}</p>
+      <div className="shell relative w-full pt-32 pb-20">
+        <div className="grid gap-y-12 lg:grid-cols-12 lg:items-end lg:gap-x-10">
+          {/* Columna principal */}
+          <div className="lg:col-span-8">
+            <Reveal>
+              <div className="flex items-center gap-4">
+                <span aria-hidden className="h-px w-10 bg-line-strong" />
+                <p className="eyebrow">{hero.eyebrow}</p>
+              </div>
+            </Reveal>
+
+            <Reveal delay={0.08}>
+              <h1 className="display t-display mt-8 max-w-[15ch] text-balance text-ivory">
+                {hero.titleLead}{" "}
+                <em className="text-champagne">{hero.titleEmphasis}</em>
+              </h1>
+            </Reveal>
+
+            <Reveal delay={0.16}>
+              <p className="measure t-lead mt-8 text-bone">{hero.subtitle}</p>
+            </Reveal>
+
+            <Reveal delay={0.24}>
+              <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+                <Cta
+                  href={cta.showroom.href}
+                  variant="primary"
+                  arrow
+                  className="w-full sm:w-auto"
+                >
+                  {cta.showroom.label}
+                </Cta>
+                <Cta
+                  href={cta.primary.href}
+                  variant="outline"
+                  className="w-full sm:w-auto"
+                >
+                  {cta.primary.label}
+                </Cta>
+              </div>
+            </Reveal>
           </div>
-        </Reveal>
 
-        <Reveal delay={0.08}>
-          <h1 className="display t-hero max-w-[16ch] text-balance text-ivory">
-            {hero.title}
-          </h1>
-        </Reveal>
-
-        <Reveal delay={0.16}>
-          <p className="measure mt-7 text-lg leading-relaxed text-bone">
-            {hero.subtitle}
-          </p>
-        </Reveal>
-
-        <Reveal delay={0.24}>
-          <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
-            <Cta
-              href={cta.showroom.href}
-              variant="primary"
-              className="w-full sm:w-auto"
-            >
-              {cta.showroom.label}
-            </Cta>
-            <Cta
-              href={cta.primary.href}
-              variant="outline"
-              className="w-full sm:w-auto"
-            >
-              {cta.primary.label}
-            </Cta>
-          </div>
-        </Reveal>
-
-        <Reveal delay={0.34}>
-          <ul className="mt-16 grid grid-cols-1 border-t border-line-soft sm:mt-20 sm:grid-cols-3">
-            {hero.trust.map((item, i) => (
-              <li
-                key={item.title}
-                className={`py-5 sm:py-0 ${
-                  i > 0 ? "border-t border-line-soft sm:border-t-0" : ""
-                } sm:border-l sm:border-line-soft sm:px-6 sm:py-1 sm:first:border-l-0 sm:first:pl-0`}
-              >
-                <p className="font-display text-[0.95rem] text-champagne">
-                  {item.title}
-                </p>
-                <p className="mt-1.5 text-sm leading-relaxed text-muted">
-                  {item.note}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
+          {/* Columna lateral: disciplinas del estudio (sidebar editorial) */}
+          <Reveal delay={0.3} className="lg:col-span-4">
+            <ul className="lg:border-l lg:border-line-soft lg:pl-8">
+              {hero.trust.map((item) => (
+                <li
+                  key={item.title}
+                  className="border-t border-line-soft py-4 first:border-t-0 lg:py-5 lg:first:border-t-0"
+                >
+                  <p className="font-display text-base text-champagne">
+                    {item.title}
+                  </p>
+                  <p className="mt-1 text-sm leading-relaxed text-muted">
+                    {item.note}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
       </div>
     </section>
   );

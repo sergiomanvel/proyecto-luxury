@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
-  Materia & Luz — sistema de diseño luxury (editorial, arquitectónico)
+  Materia & Luz — sistema de diseño luxury (editorial, arquitectónico oscuro)
   Fondo profundo cálido, marfil, acentos champagne/bronce muy contenidos.
 */
 
@@ -48,12 +48,33 @@ body {
   overflow-x: hidden;
 }
 
+/* Atmósfera global: profundidad cálida muy contenida detrás de todo el
+   contenido. Sólo degradados radiales (sin blur, sin grano): evita el
+   negro plano y da sensación de luz ambiente. Fija y no interactiva. */
+.atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 70% at 82% -8%, rgba(199, 168, 103, 0.07), transparent 52%),
+    radial-gradient(90% 60% at 6% 108%, rgba(124, 98, 64, 0.055), transparent 58%);
+}
+
 /* Contenedor editorial centrado, con gutters seguros y consistentes.
    max-width 1200px · padding lateral 20px (mobile) → 48px (desktop) */
 .shell {
   margin-inline: auto;
   width: 100%;
   max-width: 75rem;
+  padding-inline: clamp(1.25rem, 5vw, 3rem);
+}
+
+/* Variante ancha para el showroom (más presencia, mismos gutters) */
+.shell-wide {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 82rem;
   padding-inline: clamp(1.25rem, 5vw, 3rem);
 }
 
@@ -69,27 +90,43 @@ body {
 .display {
   font-family: var(--font-display), Georgia, serif;
   font-weight: 300;
-  letter-spacing: -0.015em;
-  line-height: 1.06;
+  letter-spacing: -0.02em;
+  line-height: 1.04;
+}
+/* Énfasis dentro de un titular: cursiva de la MISMA familia (no se mezcla
+   otra fuente). Reserva interlineado para no recortar descendentes. */
+.display em {
+  font-style: italic;
+  font-weight: 300;
 }
 
-/* Escala tipográfica fluida */
+/* Escala tipográfica fluida (editorial) */
+.t-display {
+  font-size: clamp(2.7rem, 7vw, 5.75rem);
+}
 .t-hero {
   font-size: clamp(2.5rem, 6.4vw, 5rem);
 }
 .t-h2 {
-  font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+  font-size: clamp(1.9rem, 3.8vw, 3rem);
+}
+.t-h3 {
+  font-size: clamp(1.2rem, 1.8vw, 1.55rem);
+}
+.t-lead {
+  font-size: clamp(1.05rem, 1.35vw, 1.3rem);
+  line-height: 1.6;
 }
 
 /* Etiqueta editorial (eyebrow) */
 .eyebrow {
   font-size: 0.72rem;
   text-transform: uppercase;
-  letter-spacing: 0.3em;
+  letter-spacing: 0.28em;
   color: var(--color-muted);
 }
 
-/* Numeral de sección, discreto */
+/* Numeral editorial (sólo donde hay secuencia real, p. ej. Proceso) */
 .numeral {
   font-family: var(--font-display), Georgia, serif;
   font-weight: 300;

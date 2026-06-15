@@ -14,7 +14,7 @@ export function Section({
   return (
     <section
       id={id}
-      className={`scroll-mt-24 py-20 sm:py-28 lg:py-36 ${className}`}
+      className={`scroll-mt-24 py-24 sm:py-28 lg:py-36 ${className}`}
     >
       <div className="shell">{children}</div>
     </section>
@@ -22,9 +22,9 @@ export function Section({
 }
 
 /**
- * Cabecera editorial: regla superior tenue + etiqueta discreta + título.
- * Una sola columna, alineada al borde del contenedor (mismo eje izquierdo
- * que el cuerpo de la sección).
+ * Cabecera editorial: tick arquitectónico + etiqueta discreta + título de
+ * presencia + entrada opcional en medida de lectura. Una sola columna,
+ * alineada al borde izquierdo del contenedor.
  */
 export function SectionHeader({
   label,
@@ -37,16 +37,15 @@ export function SectionHeader({
 }) {
   return (
     <Reveal>
-      <header className="border-t border-line-soft pt-6">
-        <span className="eyebrow">{label}</span>
-        <h2 className="display t-h2 mt-5 max-w-3xl text-balance text-ivory">
+      <header>
+        <div className="flex items-center gap-4">
+          <span aria-hidden className="h-px w-10 bg-line-strong" />
+          <span className="eyebrow">{label}</span>
+        </div>
+        <h2 className="display t-h2 mt-6 max-w-[20ch] text-balance text-ivory">
           {title}
         </h2>
-        {intro && (
-          <p className="measure mt-5 text-lg leading-relaxed text-bone">
-            {intro}
-          </p>
-        )}
+        {intro && <p className="measure t-lead mt-6 text-bone">{intro}</p>}
       </header>
     </Reveal>
   );

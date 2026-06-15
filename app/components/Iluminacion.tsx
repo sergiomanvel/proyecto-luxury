@@ -11,18 +11,17 @@ export default function Iluminacion() {
         intro={iluminacion.intro}
       />
 
-      <div className="mt-16 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {/* Fichas editoriales: sin numeral falso. Línea de acento que crece y
+          lift sutil en hover. Radio contenido, sin glass ni sombra grande. */}
+      <div className="mt-14 grid grid-cols-1 gap-5 sm:mt-16 sm:grid-cols-2 lg:grid-cols-4">
         {iluminacion.cards.map((card, i) => (
           <Reveal key={card.title} delay={i * 0.07}>
-            <article className="group flex h-full flex-col rounded-xl border border-line bg-elevated/50 p-7 transition-colors duration-300 hover:border-gold/45">
-              <span aria-hidden className="numeral text-sm">
-                {String(i + 1).padStart(2, "0")}
-              </span>
+            <article className="group flex h-full flex-col rounded-xl border border-line-soft bg-elevated/40 p-6 transition-[border-color,background-color,transform] duration-300 ease-out hover:-translate-y-0.5 hover:border-gold/40 hover:bg-elevated/70 lg:p-7">
               <div
                 aria-hidden
-                className="mt-5 h-px w-10 bg-gradient-to-r from-gold/70 to-transparent transition-[width] duration-300 ease-out group-hover:w-16"
+                className="h-px w-10 bg-gradient-to-r from-gold/80 to-transparent transition-[width] duration-300 ease-out group-hover:w-16"
               />
-              <h3 className="mt-5 font-display text-xl text-ivory">
+              <h3 className="mt-6 font-display text-xl text-ivory">
                 {card.title}
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-muted">

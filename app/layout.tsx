@@ -3,12 +3,13 @@ import { Fraunces, Geist } from "next/font/google";
 import { brand } from "@/app/lib/content";
 import "./globals.css";
 
-// Serif editorial para titulares (solo los pesos que usamos)
+// Serif editorial para titulares (pesos y cursiva real para el énfasis)
 const fraunces = Fraunces({
   variable: "--font-fraunces",
   subsets: ["latin"],
   display: "swap",
   weight: ["300", "400"],
+  style: ["normal", "italic"],
 });
 
 // Sans limpia para interfaz
@@ -77,6 +78,8 @@ export default function RootLayout({
       className={`${fraunces.variable} ${geistSans.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-base text-ivory">
+        {/* Atmósfera de luz ambiente (sólo CSS, detrás de todo el contenido) */}
+        <div className="atmosphere" aria-hidden />
         <a
           href="#contenido"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-champagne focus:px-5 focus:py-2.5 focus:text-sm focus:font-medium focus:text-base"

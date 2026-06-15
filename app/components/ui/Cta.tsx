@@ -1,11 +1,13 @@
-import type { AnchorHTMLAttributes } from "react";
+import type { AnchorHTMLAttributes, ReactNode } from "react";
 
 type CtaProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
   variant?: "primary" | "outline";
+  arrow?: boolean;
+  children: ReactNode;
 };
 
 const base =
-  "inline-flex min-h-[3rem] items-center justify-center rounded-full px-7 py-3.5 text-sm tracking-wide transition-[transform,background-color,border-color,color] duration-200 ease-out active:scale-[0.98]";
+  "group inline-flex min-h-[3rem] items-center justify-center gap-2.5 rounded-full px-7 py-3.5 text-sm tracking-wide transition-[transform,background-color,border-color,color] duration-200 ease-out active:scale-[0.98]";
 
 const variants = {
   primary:
@@ -14,9 +16,32 @@ const variants = {
     "border border-line text-ivory hover:border-gold/60 hover:text-champagne",
 } as const;
 
+/** Flecha fina (primitiva, no ícono de librería) que se desplaza en hover. */
+function Arrow() {
+  return (
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 14 14"
+      fill="none"
+      aria-hidden
+      className="transition-transform duration-200 ease-out group-hover:translate-x-0.5"
+    >
+      <path
+        d="M2.5 7h8.5M7.5 3.5 11 7l-3.5 3.5"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 /** Enlace de acción con estilo coherente (CTA principal / secundario). */
 export default function Cta({
   variant = "primary",
+  arrow = false,
   className = "",
   children,
   ...props
@@ -24,6 +49,7 @@ export default function Cta({
   return (
     <a className={`${base} ${variants[variant]} ${className}`} {...props}>
       {children}
+      {arrow && <Arrow />}
     </a>
   );
 }

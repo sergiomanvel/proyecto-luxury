@@ -27,6 +27,9 @@ export const cta = {
 export const hero = {
   eyebrow: "Estudio de interiorismo e iluminación",
   title: "El espacio empieza donde llega la luz.",
+  // Titular editorial: parte normal + palabra en cursiva (misma familia)
+  titleLead: "El espacio empieza donde llega la",
+  titleEmphasis: "luz.",
   subtitle:
     "Proyectos donde la materia, la proporción y la luz se piensan juntas. Una atmósfera serena, precisa y duradera.",
   trust: [
@@ -136,6 +139,14 @@ export const contacto = {
   eyebrow: "Contacto",
   title: "Cuéntanos el espacio. Te proponemos una atmósfera.",
   intro: "Una primera conversación para entender el proyecto. Sin compromiso.",
+  aside: {
+    lead: "Cuéntanos el espacio, el uso y la intención. Te respondemos con una primera lectura del proyecto y una propuesta de atmósfera.",
+    items: [
+      { label: "Escríbenos", value: "hola@materiayluz.studio" },
+      { label: "Respuesta", value: "En 48 h laborables" },
+      { label: "Alcance", value: "Vivienda, hostelería y retail" },
+    ],
+  },
   projectTypes: [
     "Vivienda",
     "Hostelería / Restauración",
@@ -150,5 +161,8 @@ export const contacto = {
 
 export const footer = {
   tagline: brand.claim,
+  email: "hola@materiayluz.studio",
+  availability: "Proyectos en España y en remoto",
+  disciplines: ["Interiorismo", "Diseño lumínico", "Visualización 3D"],
   note: "Proyecto conceptual de demostración. Materia & Luz es una marca ficticia creada para ilustrar una propuesta de showroom 3D.",
 };
